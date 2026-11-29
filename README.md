@@ -24,7 +24,3 @@ When `credentials` is unset in both configuration and the environment, the provi
 ## Resources
 
 None yet.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, test workflow, and release process.
