@@ -105,6 +105,7 @@ func (p *googlePlayProvider) Configure(ctx context.Context, req provider.Configu
 	if testAPIClient != nil {
 		resp.DataSourceData = testAPIClient
 		resp.ResourceData = testAPIClient
+		resp.ActionData = testAPIClient
 		return
 	}
 
@@ -125,10 +126,11 @@ func (p *googlePlayProvider) Configure(ctx context.Context, req provider.Configu
 	}
 	resp.DataSourceData = service
 	resp.ResourceData = service
+	resp.ActionData = service
 }
 
 func (p *googlePlayProvider) Resources(ctx context.Context) []func() resource.Resource {
-	return []func() resource.Resource{}
+	return []func() resource.Resource{newStorePresenceResource}
 }
 
 func (p *googlePlayProvider) DataSources(ctx context.Context) []func() datasource.DataSource {

@@ -1,10 +1,6 @@
 # terraform-provider-googleplay
 
-**A Terraform provider for the Google Play Developer API.** It authenticates with a Google Cloud identity and is the foundation for managing Google Play Console configuration as code.
-
-**The provider turns console clicks into reviewed configuration.** App listings, releases, and testing tracks are usually set up by hand in the Google Play Console, which leaves no record a code review or a rollout pipeline can rely on. Expressing them as Terraform configuration puts those changes under review and makes them reproducible across apps.
-
-**Resources are added one at a time, as they are needed.** This release ships the provider configuration, authentication and API client; no resources or data sources are exposed yet.
+Manage an existing app's contact website and localized store listings through the Google Play Developer API. Use a separate action to submit a reviewed Data safety declaration.
 
 ## Provider configuration
 
@@ -23,4 +19,17 @@ When `credentials` is unset in both configuration and the environment, the provi
 
 ## Resources
 
-None yet.
+[googleplay_store_presence](docs/resources/store_presence.md) manages the website and existing localized listings in one edit per package. Import by package name. Use a dedicated publisher identity. Google can invalidate an open edit when the same identity starts another edit, including during a Terraform refresh.
+
+## Data safety
+
+[googleplay_submit_data_safety](docs/actions/submit_data_safety.md) requires Terraform 1.14 or later. Export the full CSV from Play Console, review the answers, and keep the previous export for recovery. To change an account deletion link, first confirm the field in the app's export. Google provides no readback through this endpoint. Verify the resulting declaration in Play Console.
+
+Use the [action example](examples/actions/googleplay_submit_data_safety/action.tf) and invoke it explicitly:
+
+```sh
+terraform plan -invoke=action.googleplay_submit_data_safety.app
+terraform apply -invoke=action.googleplay_submit_data_safety.app
+```
+
+The store contact website and the Data safety form do not set the app's privacy policy URL. Manage that URL in Play Console.
